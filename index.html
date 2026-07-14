@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, state-of-the-art Tic Tac Toe game featuring neon styles, adjustable grid sizes (3x3 to 5x5), smart AI difficulties, move history, and audio synthesis.">
+    <title>Neon Tic-Tac-Toe Prime</title>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome CDN for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+
+    <!-- Header Toolbar -->
+    <header>
+        <h1 id="app-title"><span class="title-tic">Tic</span> <span class="title-tac">Tac</span> <span class="title-toe">Toe</span></h1>
+        <div class="header-controls">
+            <button id="btn-theme" class="icon-btn" title="Toggle Theme">
+                <i class="fas fa-sun"></i>
+            </button>
+            <button id="btn-mute" class="icon-btn" title="Mute/Unmute Audio">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button id="btn-settings" class="icon-btn" title="Game Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Scoreboard Dashboard -->
+    <section class="scoreboard glass-panel">
+        <div class="score-card" id="card-p1">
+            <div class="score-label" id="p1-score-label">Player 1</div>
+            <div class="score-val" id="p1-score-val">0</div>
+        </div>
+        <div class="score-card" id="card-draw">
+            <div class="score-label">Draws</div>
+            <div class="score-val" id="draw-score-val">0</div>
+        </div>
+        <div class="score-card" id="card-p2">
+            <div class="score-label" id="p2-score-label">AI</div>
+            <div class="score-val" id="p2-score-val">0</div>
+        </div>
+    </section>
+
+    <!-- Game Status Prompt -->
+    <div class="status-bar" id="status-text">
+        Loading match...
+    </div>
+
+    <!-- Game Board Container -->
+    <main class="board-container">
+        <div class="board-wrapper">
+            <!-- Dynamic Grid Board -->
+            <div class="board" id="game-board">
+                <!-- Cells will be generated programmatically in app.js -->
+            </div>
+            <!-- Win Line Overlay -->
+            <svg class="win-line-overlay" id="win-line-svg">
+                <line x1="0" y1="0" x2="0" y2="0" id="win-line" />
+            </svg>
+        </div>
+    </main>
+
+    <!-- Controls Toolbar -->
+    <footer class="control-toolbar">
+        <button id="btn-undo" class="action-btn btn-secondary-action" title="Undo Move">
+            <i class="fas fa-undo"></i> Undo
+        </button>
+        <button id="btn-redo" class="action-btn btn-secondary-action" title="Redo Move">
+            <i class="fas fa-redo"></i> Redo
+        </button>
+        <button id="btn-reset" class="action-btn" title="Restart Round">
+            <i class="fas fa-sync-alt"></i> Restart
+        </button>
+    </footer>
+
+    <!-- Game Settings Modal Dialog -->
+    <div class="modal-overlay" id="modal-settings">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-sliders-h"></i> Game Settings</h2>
+                <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="settings-section">
+                <!-- Board Size & Win Rules -->
+                <div class="setting-row">
+                    <label for="select-size">Board Layout</label>
+                    <select id="select-size">
+                        <option value="3">3 x 3 Grid</option>
+                        <option value="4">4 x 4 Grid</option>
+                        <option value="5">5 x 5 Grid</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label for="select-win-length">Win Condition</label>
+                    <select id="select-win-length">
+                        <!-- Options generated in app.js based on grid size -->
+                    </select>
+                </div>
+
+                <!-- Game Mode -->
+                <div class="setting-row">
+                    <label for="select-mode">Game Mode</label>
+                    <select id="select-mode">
+                        <option value="ai">Vs. AI Opponent</option>
+                        <option value="pvp">Pass & Play (Local)</option>
+                    </select>
+                </div>
+
+                <!-- AI Difficulty (Conditional) -->
+                <div class="setting-row" id="difficulty-row">
+                    <label for="select-difficulty">AI Difficulty</label>
+                    <select id="select-difficulty">
+                        <option value="easy">Easy (Randomizer)</option>
+                        <option value="medium">Medium (Tactician)</option>
+                        <option value="impossible">Impossible (Grandmaster)</option>
+                    </select>
+                </div>
+
+                <!-- Custom Names -->
+                <div class="setting-row">
+                    <label for="input-p1-name">Player 1 Name</label>
+                    <input type="text" id="input-p1-name" placeholder="Player 1" maxlength="15">
+                </div>
+                <div class="setting-row" id="p2-name-row" style="display: none;">
+                    <label for="input-p2-name">Player 2 Name</label>
+                    <input type="text" id="input-p2-name" placeholder="Player 2" maxlength="15">
+                </div>
+
+                <!-- Custom Markers Selection -->
+                <div class="setting-row">
+                    <label>Player 1 Marker</label>
+                    <div class="marker-selectors" data-player="p1">
+                        <button class="marker-option selected" data-val="X">Neon X</button>
+                        <button class="marker-option" data-val="⚡">⚡ Strike</button>
+                        <button class="marker-option" data-val="🔥">🔥 Flare</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <label>Player 2 Marker</label>
+                    <div class="marker-selectors" data-player="p2">
+                        <button class="marker-option selected" data-val="O">Neon O</button>
+                        <button class="marker-option" data-val="💫">💫 Comet</button>
+                        <button class="marker-option" data-val="❄️">❄️ Frost</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <button id="btn-reset-stats" class="action-btn btn-secondary-action" style="width: 100%;">
+                <i class="fas fa-trash-alt"></i> Reset All Scores
+            </button>
+        </div>
+    </div>
+
+    <!-- Core Logic Module -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
